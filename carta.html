@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz dia dos namorados!</title>
+
+<style>
+
+:root{
+    --bg:#050505;
+    --wine:#140000;
+    --red:#8b0000;
+    --text:#ffffff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',sans-serif;
+    padding:20px;
+    min-height:100vh;
+}
+
+.card{
+    background:var(--wine);
+    border:1px solid var(--red);
+    border-radius:25px;
+    padding:25px;
+    max-width:700px;
+    margin:auto;
+    box-shadow:0 0 20px rgba(139,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#ffbcbc;
+}
+
+#text{
+    white-space:pre-line;
+    line-height:2;
+    min-height:280px;
+}
+
+.cursor{
+    animation:blink .7s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+.quiz-btn{
+    width:100%;
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    background:#8b0000;
+    color:white;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:25px;
+    display:none;
+}
+
+#quiz{
+    display:none;
+    margin-top:35px;
+}
+
+.quiz-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.question{
+    margin-bottom:25px;
+}
+
+.question p{
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.question button{
+    width:100%;
+    border:none;
+    padding:14px;
+    margin-bottom:8px;
+    border-radius:12px;
+    background:#220000;
+    color:white;
+    cursor:pointer;
+}
+
+.correct{
+    background:#1f6628 !important;
+}
+
+.wrong{
+    background:#7a0000 !important;
+}
+
+.music-btn,
+.back-btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    background:#8b0000;
+    padding:15px;
+    border-radius:14px;
+    font-weight:bold;
+}
+
+.music-btn{
+    margin-top:35px;
+    margin-bottom:12px;
+}
+
+.back-btn{
+    margin-top:12px;
+}
+
+#surpriseText{
+    margin-top:35px;
+    text-align:center;
+    color:#ffbcbc;
+    font-size:1.1rem;
+    opacity:0;
+    animation:surpriseFade 2s ease forwards;
+}
+
+@keyframes surpriseFade{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Feliz dia dos namorados!</h1>
+
+<p id="text"></p>
+
+<button id="openQuizBtn" class="quiz-btn">
+    Iniciar Quiz 💖
+</button>
+
+<div id="quiz">
+
+    <h2 class="quiz-title">
+         Quiz Sobre Nós 💖
+    </h2>
+
+    <div class="question">
+        <p>Que dia começamos a namorar?</p>
+        <button onclick="answer(this,false)">5 de novembro de 2024</button>
+        <button onclick="answer(this,true)">7 de novembro de 2025</button>
+        <button onclick="answer(this,false)">6 de novembro de 2025</button>
+    </div>
+
+    <div class="question">
+        <p>Em que dia nos vimos pela primeira vez?</p>
+        <button onclick="answer(this,false)">4 de junho de 2024</button>
+        <button onclick="answer(this,true)">7 de junho de 2024</button>
+        <button onclick="answer(this,false)">1 de junho de 2023</button>
+    </div>
+
+    <div class="question">
+        <p>Pra onde foi nossa primeira viagem juntos?</p>
+        <button onclick="answer(this,false)">Florianópolis</button>
+        <button onclick="answer(this,true)">Blumenau</button>
+        <button onclick="answer(this,false)">Palhoça</button>
+    </div>
+
+    <div class="question">
+        <p>Onde nos vimos pela primeira vez?</p>
+        <button onclick="answer(this,false)">Na igreja</button>
+        <button onclick="answer(this,true)">No retiro</button>
+        <button onclick="answer(this,false)">Na rua</button>
+    </div>
+
+    <div class="question">
+        <p>Que dia foi nossa primeira viagem juntos?</p>
+        <button onclick="answer(this,true)">19 de abril</button>
+        <button onclick="answer(this,false)">18 de abril</button>
+        <button onclick="answer(this,false)">16 de abril</button>
+    </div>
+
+    <div class="question">
+        <p>Qual foi o animal que mais nos aproximou?</p>
+        <button onclick="answer(this,false)">Um gato</button>
+        <button onclick="answer(this,true)">Um cavalo</button>
+        <button onclick="answer(this,false)">Um cachorro</button>
+    </div>
+
+    <a
+    href="https://open.spotify.com/intl-pt/track/2Wg5y0uqhixTS7Jv7jZTMn?si=1b3e2c8561104b67"
+    target="_blank"
+    class="music-btn">
+
+    🎵 Nossa Música
+
+    </a>
+
+    <a href="index.html" class="back-btn">
+         Voltar 💖
+    </a>
+
+</div>
+
+</div>
+
+<script>
+
+const message = `
+
+Amor, muito obrigado por se fazer presente na minha vida e estar comigo sempre! Eu te amo muito, muito, muito!
+Você é a pessoa mais importante e especial do mundo pra mim, e nada nem ninguém vai mudar isso. 
+Desde o dia que nos conhecemos tudo mudou, minha vida se tornou melhor e meus dias começaram sempre mais felizes! 
+Apesar de nem sempre concordarmos um com o outro, nunca deixamos isso corromper nosso namoro, pelo contrário, sempre escutamos e entendemos um ao outro.
+Eu te agradeço muito por ser assim, essa mulher perfeita e incrível que você é, sempre se esforçando e fazendo de tudo por nós. Tenho muito orgulho disso! Saiba que a cada dia vou te amar mais, você tem um espaço reservado no meu coração, eu te amo muito! 
+Te vivo!
+
+`;
+
+let i = 0;
+
+const text =
+document.getElementById("text");
+
+function typeWriter(){
+
+    if(i < message.length){
+
+        text.innerHTML =
+        message.substring(0,i+1)
+        + '<span class="cursor">|</span>';
+
+        i++;
+
+        setTimeout(typeWriter,35);
+
+    }else{
+
+        text.innerHTML = message;
+
+        const surprise =
+        document.createElement("p");
+
+        surprise.id = "surpriseText";
+
+        surprise.innerHTML =
+        "Eu tenho uma surpresa para você! 💖";
+
+        text.appendChild(surprise);
+
+        setTimeout(()=>{
+
+            document
+            .getElementById("openQuizBtn")
+            .style.display = "block";
+
+        },2500);
+
+    }
+
+}
+
+typeWriter();
+
+const openQuizBtn =
+document.getElementById("openQuizBtn");
+
+openQuizBtn.addEventListener("click",()=>{
+
+    openQuizBtn.style.display = "none";
+
+    document
+    .getElementById("quiz")
+    .style.display = "block";
+
+});
+
+function answer(button,isCorrect){
+
+    const buttons =
+    button.parentElement
+    .querySelectorAll("button");
+
+    buttons.forEach(btn=>{
+        btn.disabled = true;
+    });
+
+    if(isCorrect){
+
+        button.classList.add("correct");
+        button.innerHTML =
+        "Acertou 💖";
+
+    }else{
+
+        button.classList.add("wrong");
+        button.innerHTML =
+        "Errou ❌";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
